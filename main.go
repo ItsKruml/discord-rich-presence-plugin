@@ -197,9 +197,11 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 		LargeText:  input.Track.Album,
 		LargeURL:   spotifyURL,
 	}
+	state := input.Track.Artist
 
 	if paused {
 		ts = nil
+		state = fmt.Sprintf("%s - Paused at %s", state, formatPlaybackPosition(input.PositionMs))
 		assets.SmallImage = pauseIconURL
 		assets.SmallText = "Paused"
 	}
@@ -210,12 +212,24 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 		Type:              2,
 		Details:           input.Track.Title,
 		DetailsURL:        spotifyURL,
-		State:             input.Track.Artist,
+		State:             state,
 		StateURL:          artistSearchURL,
 		StatusDisplayType: statusDisplayType,
 		Timestamps:        ts,
 		Assets:            assets,
 	})
+}
+
+func formatPlaybackPosition(positionMs int64) string {
+	totalSeconds := positionMs / 1000
+	if totalSeconds < 0 {
+		totalSeconds = 0
+	}
+
+	if hours := totalSeconds / 3600; hours > 0 {
+		return fmt.Sprintf("%d:%02d:%02d", hours, totalSeconds/60%60, totalSeconds%60)
+	}
+	return fmt.Sprintf("%d:%02d", totalSeconds/60, totalSeconds%60)
 }
 
 func (p *discordPlugin) handleStopped(input scrobbler.PlaybackReportRequest) error {

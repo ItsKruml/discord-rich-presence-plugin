@@ -231,6 +231,7 @@ var _ = Describe("discordPlugin", func() {
 				Expect(err).ToNot(HaveOccurred())
 
 				Expect(sentPayload).To(ContainSubstring(`"small_text":"Paused"`))
+				Expect(sentPayload).To(ContainSubstring(`"state":"Test Artist - Paused at 0:10"`))
 				Expect(sentPayload).To(ContainSubstring(`"timestamps":null`))
 			})
 		})

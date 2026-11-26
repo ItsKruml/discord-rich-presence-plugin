@@ -188,11 +188,9 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 
 	// Convert track-time position to wall-clock elapsed time
 	wallElapsedMs := int64(float64(input.PositionMs) / rate)
-	wallDurationMs := int64(float64(int64(input.Track.Duration)*1000) / rate)
 
 	ts := &activityTimestamps{
 		Start: input.Timestamp*1000 - wallElapsedMs,
-		End:   input.Timestamp*1000 - wallElapsedMs + wallDurationMs,
 	}
 	assets := activityAssets{
 		LargeImage: getImageURL(input.Username, input.Track),

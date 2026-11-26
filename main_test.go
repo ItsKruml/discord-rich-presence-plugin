@@ -190,10 +190,10 @@ var _ = Describe("discordPlugin", func() {
 
 				Expect(sentPayload).ToNot(ContainSubstring(`"small_image"`))
 				Expect(sentPayload).To(ContainSubstring(`"start":`))
-				Expect(sentPayload).To(ContainSubstring(`"end":`))
+				Expect(sentPayload).ToNot(ContainSubstring(`"end":`))
 			})
 
-			It("adjusts end time for non-1.0 playback rate", func() {
+			It("adjusts elapsed time for non-1.0 playback rate", func() {
 				setupConfigMocks()
 				setupConnectMocks()
 				setupImageMocks()
@@ -209,13 +209,10 @@ var _ = Describe("discordPlugin", func() {
 				err := plugin.PlaybackReport(req)
 				Expect(err).ToNot(HaveOccurred())
 
-				// With 2x speed: position and duration are both scaled by rate
-				// wallElapsed = 10000ms / 2.0 = 5000ms
-				// startTime = 1714600000*1000 - 5000 = 1714599995000
-				// wallDuration = 180*1000 / 2.0 = 90000ms
-				// endTime = 1714599995000 + 90000 = 1714600085000
+				// With 2x speed, wallElapsed = 10000ms / 2.0 = 5000ms.
+				// startTime = 1714600000*1000 - 5000 = 1714599995000.
 				Expect(sentPayload).To(ContainSubstring(`"start":1714599995000`))
-				Expect(sentPayload).To(ContainSubstring(`"end":1714600085000`))
+				Expect(sentPayload).ToNot(ContainSubstring(`"end":`))
 			})
 		})
 

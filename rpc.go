@@ -92,7 +92,6 @@ type activity struct {
 
 type activityTimestamps struct {
 	Start int64 `json:"start"`
-	End   int64 `json:"end,omitempty"`
 }
 
 type activityAssets struct {

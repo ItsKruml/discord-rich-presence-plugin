@@ -217,7 +217,7 @@ var _ = Describe("discordPlugin", func() {
 		})
 
 		Context("paused state", func() {
-			It("sends activity with frozen timestamps and pause icon overlay", func() {
+			It("anchors the timestamp at the paused position and preserves the artist", func() {
 				setupConfigMocks()
 				setupConnectMocks()
 				setupImageMocks()
@@ -231,8 +231,9 @@ var _ = Describe("discordPlugin", func() {
 				Expect(err).ToNot(HaveOccurred())
 
 				Expect(sentPayload).To(ContainSubstring(`"small_text":"Paused"`))
-				Expect(sentPayload).To(ContainSubstring(`"state":"Test Artist - Paused at 0:10"`))
-				Expect(sentPayload).To(ContainSubstring(`"timestamps":null`))
+				Expect(sentPayload).To(ContainSubstring(`"state":"Test Artist"`))
+				Expect(sentPayload).To(ContainSubstring(`"start":1714599990000`))
+				Expect(sentPayload).ToNot(ContainSubstring(`"end":`))
 			})
 		})
 

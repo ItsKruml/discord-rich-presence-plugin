@@ -188,6 +188,9 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 
 	// Convert track-time position to wall-clock elapsed time
 	wallElapsedMs := int64(float64(input.PositionMs) / rate)
+	if paused {
+		wallElapsedMs = input.PositionMs
+	}
 
 	ts := &activityTimestamps{
 		Start: input.Timestamp*1000 - wallElapsedMs,
@@ -200,8 +203,6 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 	state := input.Track.Artist
 
 	if paused {
-		ts = nil
-		state = fmt.Sprintf("%s - Paused at %s", state, formatPlaybackPosition(input.PositionMs))
 		assets.SmallImage = pauseIconURL
 		assets.SmallText = "Paused"
 	}
@@ -218,18 +219,6 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 		Timestamps:        ts,
 		Assets:            assets,
 	})
-}
-
-func formatPlaybackPosition(positionMs int64) string {
-	totalSeconds := positionMs / 1000
-	if totalSeconds < 0 {
-		totalSeconds = 0
-	}
-
-	if hours := totalSeconds / 3600; hours > 0 {
-		return fmt.Sprintf("%d:%02d:%02d", hours, totalSeconds/60%60, totalSeconds%60)
-	}
-	return fmt.Sprintf("%d:%02d", totalSeconds/60, totalSeconds%60)
 }
 
 func (p *discordPlugin) handleStopped(input scrobbler.PlaybackReportRequest) error {

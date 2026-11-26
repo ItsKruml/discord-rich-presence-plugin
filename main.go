@@ -190,7 +190,7 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 	wallElapsedMs := int64(float64(input.PositionMs) / rate)
 	wallDurationMs := int64(float64(int64(input.Track.Duration)*1000) / rate)
 
-	ts := activityTimestamps{
+	ts := &activityTimestamps{
 		Start: input.Timestamp*1000 - wallElapsedMs,
 		End:   input.Timestamp*1000 - wallElapsedMs + wallDurationMs,
 	}
@@ -201,7 +201,7 @@ func (p *discordPlugin) handlePlayingOrPaused(input scrobbler.PlaybackReportRequ
 	}
 
 	if paused {
-		ts = activityTimestamps{Start: input.Timestamp * 1000}
+		ts = nil
 		assets.SmallImage = pauseIconURL
 		assets.SmallText = "Paused"
 	}

@@ -234,9 +234,7 @@ var _ = Describe("discordPlugin", func() {
 				Expect(err).ToNot(HaveOccurred())
 
 				Expect(sentPayload).To(ContainSubstring(`"small_text":"Paused"`))
-				Expect(sentPayload).ToNot(ContainSubstring(`"end":`))
-				// Paused start = Timestamp * 1000 = 1714600000000
-				Expect(sentPayload).To(ContainSubstring(`"start":1714600000000`))
+				Expect(sentPayload).ToNot(ContainSubstring(`"timestamps"`))
 			})
 		})
 

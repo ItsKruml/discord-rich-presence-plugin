@@ -78,16 +78,16 @@ func truncateURL(s string) string {
 
 // activity represents a Discord activity sent via Gateway opcode 3.
 type activity struct {
-	Name              string             `json:"name"`
-	Type              int                `json:"type"`
-	Details           string             `json:"details"`
-	DetailsURL        string             `json:"details_url,omitempty"`
-	State             string             `json:"state"`
-	StateURL          string             `json:"state_url,omitempty"`
-	Application       string             `json:"application_id"`
-	StatusDisplayType int                `json:"status_display_type"`
-	Timestamps        activityTimestamps `json:"timestamps"`
-	Assets            activityAssets     `json:"assets"`
+	Name              string              `json:"name"`
+	Type              int                 `json:"type"`
+	Details           string              `json:"details"`
+	DetailsURL        string              `json:"details_url,omitempty"`
+	State             string              `json:"state"`
+	StateURL          string              `json:"state_url,omitempty"`
+	Application       string              `json:"application_id"`
+	StatusDisplayType int                 `json:"status_display_type"`
+	Timestamps        *activityTimestamps `json:"timestamps,omitempty"`
+	Assets            activityAssets      `json:"assets"`
 }
 
 type activityTimestamps struct {
@@ -454,4 +454,3 @@ func (r *discordRPC) handleHeartbeatCallback(username string) error {
 	}
 	return nil
 }
-

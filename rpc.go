@@ -86,7 +86,7 @@ type activity struct {
 	StateURL          string              `json:"state_url,omitempty"`
 	Application       string              `json:"application_id"`
 	StatusDisplayType int                 `json:"status_display_type"`
-	Timestamps        *activityTimestamps `json:"timestamps,omitempty"`
+	Timestamps        *activityTimestamps `json:"timestamps"`
 	Assets            activityAssets      `json:"assets"`
 }
 
